@@ -1,6 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useCallback } from "react";
+import {
+    resumeAudioContext,
+    playRocketLaunch,
+    playRocketFly,
+    playExplosion,
+} from "../utils/fireworkSounds";
 
 interface Snowflake {
     x: number;
@@ -25,6 +31,7 @@ interface Rocket {
     vy: number;
     hue: number;
     trail: { x: number; y: number }[];
+    soundHandle: { stop: () => void } | null;
 }
 
 interface Particle {
@@ -50,7 +57,7 @@ export default function SnowCanvas() {
     const animationRef = useRef<number>(0);
 
     const initSnowflakes = useCallback((width: number, height: number) => {
-        const count = Math.floor((width * height) / 1000);
+        const count = Math.floor((width * height) / 500);
         const flakes: Snowflake[] = [];
         for (let i = 0; i < count; i++) {
             flakes.push({
@@ -120,8 +127,8 @@ export default function SnowCanvas() {
         }
 
         // Shockwave effect on nearby snowflakes
-        const blastRadius = 180;
-        const maxForce = 14;
+        const blastRadius = 200;
+        const maxForce = 10;
         for (const flake of snowflakesRef.current) {
             const dx = flake.x - x;
             const dy = flake.y - y;
@@ -129,7 +136,7 @@ export default function SnowCanvas() {
 
             if (dist < blastRadius && dist > 0.1) {
                 const force = (1 - dist / blastRadius) * maxForce;
-                flake.vx += (dx / dist) * force;
+                flake.vx += (dx / dist) * force; // eslint-disable-line react-hooks/immutability
                 flake.vy += (dy / dist) * force;
             }
         }
@@ -158,7 +165,11 @@ export default function SnowCanvas() {
             const dx = targetX - startX;
             const dy = targetY - startY;
             const dist = Math.hypot(dx, dy);
-            const speed = 13;
+            const speed = 10;
+
+            // Resume audio context and play launch sound
+            void resumeAudioContext();
+            playRocketLaunch();
 
             rocketsRef.current.push({
                 x: startX,
@@ -169,10 +180,11 @@ export default function SnowCanvas() {
                 vy: (dy / dist) * speed,
                 hue: Math.floor(Math.random() * 360),
                 trail: [],
+                soundHandle: null,
             });
         };
 
-        window.addEventListener("click", handleClick);
+        window.addEventListener("mousedown", handleClick);
 
         const animate = () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -214,6 +226,11 @@ export default function SnowCanvas() {
                 rocket.trail.push({ x: rocket.x, y: rocket.y });
                 if (rocket.trail.length > 8) rocket.trail.shift();
 
+                // Start fly sound when rocket is first moving upward
+                if (rocket.y < rocket.targetY && !rocket.soundHandle) {
+                    rocket.soundHandle = playRocketFly();
+                }
+
                 rocket.x += rocket.vx;
                 rocket.y += rocket.vy;
 
@@ -238,6 +255,9 @@ export default function SnowCanvas() {
                 // Check if rocket reached or passed target
                 const distToTarget = Math.hypot(rocket.targetX - rocket.x, rocket.targetY - rocket.y);
                 if (distToTarget < 15 || rocket.y <= rocket.targetY) {
+                    rocket.soundHandle?.stop();
+                    rocket.soundHandle = null;
+                    playExplosion();
                     explode(rocket.targetX, rocket.targetY, rocket.hue);
                     rocketsRef.current.splice(i, 1);
                 }
@@ -276,7 +296,13 @@ export default function SnowCanvas() {
         return () => {
             cancelAnimationFrame(animationRef.current);
             window.removeEventListener("resize", resize);
-            window.removeEventListener("click", handleClick);
+            window.removeEventListener("mousedown", handleClick);
+            // Stop any active flight sounds
+            // eslint-disable-next-line react-hooks/exhaustive-deps
+            const activeRockets = rocketsRef.current;
+            for (const rocket of activeRockets) {
+                rocket.soundHandle?.stop();
+            }
         };
     }, [initSnowflakes, explode]);
 
