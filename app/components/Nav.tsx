@@ -22,7 +22,7 @@ export default function Nav() {
   }, []);
 
   return (
-      <nav className="fixed top-0 left-0 z-50 w-full bg-transparent backdrop-blur-xl border-b border-white/20">
+      <nav className="fixed top-0 left-0 z-50 w-full bg-transparent backdrop-blur-xl border-b border-white/20 z-9999">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-16">
         <span className="text-xl font-bold tracking-tight drop-shadow">
           KinderPlay
@@ -39,7 +39,7 @@ export default function Nav() {
                         }`}
                     >
                       <span>{s.icon}</span>
-                      <span>{s.label}</span>
+                      <span>{s.label}</span>111
                     </a>
                   </li>
               );

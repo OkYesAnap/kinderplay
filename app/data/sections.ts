@@ -32,8 +32,8 @@ export const sections: Section[] = [
     //         { title: "Birthday Wishes", description: "Мини отдых", image: "/images/wishes-bg.jpg", targetAmount: 10000, currentAmount: 3333 },
     //     ],
     // },
-    { id: "games", label: "Games", icon: "🎮" },
-    { id: "movies", label: "Movies", icon: "🎬" },
+    // { id: "games", label: "Games", icon: "🎮" },
+    // { id: "movies", label: "Movies", icon: "🎬" },
     { id: "mypc", label: "Мой ПК", icon: "💻", content: MyPc },
 
 ];

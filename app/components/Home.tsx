@@ -15,7 +15,7 @@ export default function Home() {
             {/* overlay gradient */}
             <div className="absolute inset-0 bg-gradient-to-tl from-emerald-500/60 to-teal-400/10"/>
 
-            <div className="relative z-10 text-center px-6 max-w-3xl z-9999">
+            <div className="relative z-10 text-center px-6 max-w-3xl">
                 {/* Branding */}
                 <h1
                     className="text-6xl md:text-7xl font-extrabold text-white mb-4 tracking-tight"

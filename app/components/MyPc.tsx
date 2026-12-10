@@ -37,7 +37,7 @@ export default function MyPc() {
       {/* overlay gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-600/70 to-cyan-500/25" />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-24 z-9999">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Left: PC Specs */}
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-white/20">
