@@ -3,6 +3,7 @@
 import {useEffect, useRef, useState} from "react";
 import Nav from "./components/Nav";
 import Section from "./components/Section";
+import SnowCanvas from "./components/SnowCanvas";
 import {sections} from "@/app/data/sections";
 
 const sectionIds = sections.map((s) => s.id);
@@ -52,6 +53,7 @@ export default function Page() {
 
     return (
         <main ref={mainRef} className="scroll-snap-y scroll-snap-mandatory overflow-y-auto">
+            <SnowCanvas/>
             <Nav/>
             {sections.map((section) => {
                 if(section.content) {
