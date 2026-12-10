@@ -39,7 +39,7 @@ export default function Nav() {
                         }`}
                     >
                       <span>{s.icon}</span>
-                      <span>{s.label}</span>111
+                      <span>{s.label}</span>
                     </a>
                   </li>
               );
