@@ -65,9 +65,9 @@ export default function Page() {
                         id={section.id}
                         label={section.label}
                         icon={section.icon}
-                        bg={section.bg}
-                        gradient={section.gradient}
-                        cards={section.cards}
+                        bg={section.bg || ''}
+                        gradient={section.gradient || ''}
+                        cards={section.cards || []}
                     />)
                 }
             })}
