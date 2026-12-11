@@ -165,7 +165,7 @@ export default function SnowCanvas() {
             const dx = targetX - startX;
             const dy = targetY - startY;
             const dist = Math.hypot(dx, dy);
-            const speed = 10;
+            const speed = 7;
 
             // Resume audio context and play launch sound
             void resumeAudioContext();

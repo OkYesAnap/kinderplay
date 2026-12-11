@@ -31,8 +31,8 @@ export default function Page() {
             let nextIndex = currentIndex + direction;
 
             // Clamp to valid range
-            if (nextIndex < 0) nextIndex = sectionIds.length - 1;
-            if (nextIndex >= sectionIds.length) nextIndex = 0;
+            if (nextIndex < 0) nextIndex = 0;
+            if (nextIndex >= sectionIds.length) nextIndex = sectionIds.length - 1;
 
             window.location.hash = sectionIds[nextIndex];
 
