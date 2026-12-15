@@ -43,8 +43,6 @@ export default function Home() {
             });
     }, []);
 
-    console.log(telegramMsg);
-
     const hasMessage = telegramMsg && telegramMsg.text !== undefined;
 
     return (
