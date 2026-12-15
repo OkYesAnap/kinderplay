@@ -23,6 +23,46 @@ function renderTextWithLineBreaks(text: string) {
     ));
 }
 
+/**
+ * Returns today's UTC date as `{ day, month }` (1-based month).
+ */
+function getDayAndMothUTC(date = new Date()) {
+    return {
+        day: date.getUTCDate(),
+        month: date.getUTCMonth() + 1,
+        year: date.getUTCFullYear(),
+    };
+}
+
+/**
+ * Checks whether the message date string matches today's UTC day/month.
+ * Supports both `DD.MM.YYYY` and ISO datetime formats.
+ */
+function isSameDayAsTodayUTC(dateStr: string): boolean {
+    const today = getDayAndMothUTC();
+    const parsed = getDayAndMothUTC(new Date(dateStr));
+    return parsed.day === today.day && parsed.month === today.month;
+}
+
+/**
+ * Formats a date string as `DD.MM` for display.
+ * Supports both `DD.MM.YYYY` and ISO datetime formats.
+ */
+function formatDateDDMM(dateStr: string): string {
+    // const dmyMatch = dateStr.match(/^(\d{1,2})\.(\d{1,2})/);
+    // if (dmyMatch) {
+    //     return `${dmyMatch[1]}.${dmyMatch[2]}`;
+    // }
+
+    const parsed = new Date(dateStr);
+    if (!isNaN(parsed.getTime())) {
+        const date = getDayAndMothUTC(parsed);
+        return `${date.day}.${date.month}.${date.year}`;
+    }
+
+    return "";
+}
+
 export default function Home() {
     const [telegramMsg, setTelegramMsg] = useState<TelegramMessage | null>(null);
     const [loading, setLoading] = useState(true);
@@ -68,8 +108,18 @@ export default function Home() {
                 )}
 
                 {/* Telegram announcement — text only */}
-                {hasMessage && !loading && (
+                {hasMessage && isSameDayAsTodayUTC(telegramMsg.date) && !loading && (
                     <div className="mb-12 max-w-4xl mx-auto animate-fade-in animate-slide-in-down">
+                        {/* Show date only for today's messages */}
+                            <p
+                                className="text-white text-4xl mb-2 font-semibold"
+                                style={{
+                                    textShadow:
+                                        "0 0 10px #000000cc, 0 0 20px #000000b3, 0 0 40px #00000099, 0 0 70px #00000080, 0 0 100px #00000066, 0 6px 12px #000000b3, 0 10px 30px #00000073",
+                                }}
+                            >
+                                {formatDateDDMM(telegramMsg.date)}
+                            </p>
                         <p
                             className="text-white text-2xl leading-relaxed font-bold"
                             style={{

@@ -56,15 +56,7 @@ export async function getLatestTelegramMessage(): Promise<ParsedTelegramMessage 
     $(".tgme_widget_message_wrap").each((_index, element) => {
       const $el = $(element);
 
-      const serviceDate = $el
-          .find(".tgme_widget_message_service_date")
-          .first()
-          .text()
-          .trim();
-
-      if (serviceDate) {
-        latestDate = serviceDate;
-      }
+      latestDate = $el.find("time[datetime]").attr("datetime") || "";
 
       const $content = $el.find(".tgme_widget_message_text");
       if ($content.length > 0) {
@@ -73,13 +65,7 @@ export async function getLatestTelegramMessage(): Promise<ParsedTelegramMessage 
 
         if (textContent) {
           latestText = textContent;
-          found = true;
-
-          const timeAttr = $el.find(".tgme_widget_message_footer time").attr("datetime");
-          if (!serviceDate && !latestDate && timeAttr) {
-            latestDate = timeAttr;
-          }
-        }
+          found = true;}
       }
     });
 
