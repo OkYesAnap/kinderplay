@@ -34,7 +34,6 @@ export function getLatestTelegramMessage(): ParsedTelegramMessage | null {
   try {
     const raw = fs.readFileSync(TELEGRAM_MESSAGES_PATH, "utf-8");
     const data: TelegramData = JSON.parse(raw);
-
     const messages = data?.messages;
     if (!Array.isArray(messages) || messages.length === 0) {
       return null;
@@ -42,7 +41,6 @@ export function getLatestTelegramMessage(): ParsedTelegramMessage | null {
 
     // The latest message is the last item in the array
     const latest = messages[messages.length - 1];
-
     if (!latest || !latest.date) {
       return null;
     }

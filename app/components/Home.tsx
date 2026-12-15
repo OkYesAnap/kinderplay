@@ -25,6 +25,7 @@ function renderTextWithLineBreaks(text: string) {
 
 export default function Home() {
     const [telegramMsg, setTelegramMsg] = useState<TelegramMessage | null>(null);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         fetch("/api/telegram-message")
@@ -36,15 +37,20 @@ export default function Home() {
             })
             .catch(() => {
                 // silently ignore — card stays hidden
+            })
+            .finally(() => {
+                setLoading(false);
             });
     }, []);
 
     console.log(telegramMsg);
 
+    const hasMessage = telegramMsg && telegramMsg.text !== undefined;
+
     return (
         <section
             id="home"
-            className="min-h-screen relative flex items-start justify-center snap-start pt-32"
+            className={`min-h-screen relative flex ${hasMessage ? "items-start" : "items-center"} justify-center snap-start pt-32 transition-[align-items] duration-500 ease-in-out`}
             style={{
                 backgroundImage: `url(/images/main-bg.jpg)`,
                 backgroundSize: "cover",
@@ -53,17 +59,24 @@ export default function Home() {
             }}
         >
             {/* overlay gradient */}
-            <div className="absolute inset-0 bg-linear-to-tl from-emerald-500/60 to-teal-400/10"/>
+            <div className="absolute inset-0 bg-linear-to-tl from-emerald-500/60 to-teal-400/10" />
 
-            <div className="relative z-10 text-center px-4 w-full">
+            <div className="relative z-10 text-center px-4 w-full select-none">
+                {/* Loading spinner */}
+                {loading && (
+                    <div className="mb-12 flex justify-center animate-fade-in">
+                        <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+                    </div>
+                )}
+
                 {/* Telegram announcement — text only */}
-                {telegramMsg && (
-                    <div className="mb-12 max-w-4xl mx-auto">
+                {hasMessage && !loading && (
+                    <div className="mb-12 max-w-4xl mx-auto animate-fade-in animate-slide-in-down">
                         <p
                             className="text-white text-2xl leading-relaxed font-bold"
                             style={{
                                 textShadow:
-                                    "0 0 10px #a855f7, 0 0 20px #a855f7f2, 0 0 40px #a855f7cc, 0 0 70px #ec4899a6, 0 0 100px #ec489973, 0 6px 12px #000000b3, 0 10px 30px #00000073",
+                                    "0 0 10px #000000cc, 0 0 20px #000000b3, 0 0 40px #00000099, 0 0 70px #00000080, 0 0 100px #00000066, 0 6px 12px #000000b3, 0 10px 30px #00000073",
                             }}
                         >
                             {renderTextWithLineBreaks(telegramMsg.text)}
@@ -73,26 +86,26 @@ export default function Home() {
 
                 {/* Branding */}
                 <h1
-                    className="text-6xl md:text-7xl font-extrabold text-white mb-4 tracking-tight"
+                    className="text-6xl md:text-7xl font-extrabold text-white mb-4 tracking-tight animate-fade-in"
                     style={{
                         textShadow:
-                            "0 0 10px #a855f7, 0 0 20px #a855f7f2, 0 0 40px #a855f7cc, 0 0 70px #ec4899a6, 0 0 100px #ec489973, 0 6px 12px #000000b3, 0 10px 30px #00000073",
+                            "0 0 10px #000000cc, 0 0 20px #000000b3, 0 0 40px #00000099, 0 0 70px #00000080, 0 0 100px #00000066, 0 6px 12px #000000b3, 0 10px 30px #00000073",
                     }}
                 >
                     KinderPlay
                 </h1>
                 <p
-                    className="text-xl md:text-2xl text-white/90 mb-10"
+                    className="text-white text-2xl leading-relaxed font-bold mb-10 animate-fade-in"
                     style={{
                         textShadow:
-                            "0 0 8px #a855f7e6, 0 0 16px #a855f7b3, 0 0 30px #ec48998c, 0 0 50px #ec489959, 0 4px 8px #00000080, 0 8px 20px #00000059",
+                            "0 0 8px #000000e6, 0 0 16px #000000b3, 0 0 30px #0000008c, 0 0 50px #00000059, 0 4px 8px #00000080, 0 8px 20px #00000059",
                     }}
                 >
                     Смотри меня на любимой платформе.
                 </p>
 
                 {/* Streaming service links */}
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in">
                     <a
                         href="https://www.twitch.tv/kinderplaay"
                         target="_blank"
@@ -100,7 +113,7 @@ export default function Home() {
                         className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-purple-700/80 backdrop-blur text-white text-lg font-semibold hover:bg-purple-600 transition-all active:scale-95"
                         style={{
                             boxShadow:
-                                "0 0 20px #9333eacc, 0 0 40px #9333ea80, 0 0 60px #9333ea4c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
+                                "0 0 20px #000000cc, 0 0 40px #00000080, 0 0 60px #0000004c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
                         }}
                     >
                         <Image src="/logo/Twitch_logo.svg" alt="Twitch" width={35} height={35}/>
@@ -114,7 +127,7 @@ export default function Home() {
                         className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-red-600/80 backdrop-blur text-white text-lg font-semibold hover:bg-red-600 transition-all active:scale-95"
                         style={{
                             boxShadow:
-                                "0 0 20px #dc2626cc, 0 0 40px #dc262680, 0 0 60px #dc26264c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
+                                "0 0 20px #000000cc, 0 0 40px #00000080, 0 0 60px #0000004c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
                         }}
                     >
                         <Image src="/logo/YouTube_logo.svg" alt="YouTube" width={40} height={40}/>
@@ -128,7 +141,7 @@ export default function Home() {
                         className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blue-700/80 backdrop-blur text-white text-lg font-semibold hover:bg-blue-500 transition-all active:scale-95"
                         style={{
                             boxShadow:
-                                "0 0 20px #0077ffcc, 0 0 40px #0077ff80, 0 0 60px #0077ff4c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
+                                "0 0 20px #000000cc, 0 0 40px #00000080, 0 0 60px #0000004c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
                         }}
                     >
                         <Image src="/logo/VK_Play_logo.svg" alt="VK Play" width={35} height={35}/>
