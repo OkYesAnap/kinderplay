@@ -83,7 +83,7 @@ export default function Home() {
             });
     }, []);
 
-    const hasMessage = telegramMsg && telegramMsg.text !== undefined;
+    const hasMessage = (telegramMsg && telegramMsg.text !== undefined) && isSameDayAsTodayUTC(telegramMsg.date);
 
     return (
         <section
@@ -108,7 +108,7 @@ export default function Home() {
                 )}
 
                 {/* Telegram announcement — text only */}
-                {hasMessage && isSameDayAsTodayUTC(telegramMsg.date) && !loading && (
+                {hasMessage && !loading && (
                     <div className="mb-12 max-w-4xl mx-auto animate-fade-in animate-slide-in-down">
                         {/* Show date only for today's messages */}
                             <p
