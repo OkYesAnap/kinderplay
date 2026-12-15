@@ -1,10 +1,50 @@
+"use client";
+
+import { useEffect, useState, Fragment } from "react";
 import Image from "next/image";
 
+interface TelegramMessage {
+  date: string;
+  text: string;
+  dateDisplay: string;
+}
+
+/**
+ * Splits text by `<br>` tags and `\n` characters, rendering each segment
+ * with a `<br>` element between them so all original line breaks are preserved.
+ */
+function renderTextWithLineBreaks(text: string) {
+    const segments = text.split(/<br\s*\/?>/gi).join("\n").split("\n");
+    return segments.map((segment, i) => (
+        <Fragment key={i}>
+            {segment}
+            {i < segments.length - 1 && <br />}
+        </Fragment>
+    ));
+}
+
 export default function Home() {
+    const [telegramMsg, setTelegramMsg] = useState<TelegramMessage | null>(null);
+
+    useEffect(() => {
+        fetch("/api/telegram-message")
+            .then((res) => res.json())
+            .then((data) => {
+                if (data && data.text !== undefined) {
+                    setTelegramMsg(data);
+                }
+            })
+            .catch(() => {
+                // silently ignore — card stays hidden
+            });
+    }, []);
+
+    console.log(telegramMsg);
+
     return (
         <section
             id="home"
-            className="min-h-screen relative flex items-center justify-center snap-start"
+            className="min-h-screen relative flex items-start justify-center snap-start pt-32"
             style={{
                 backgroundImage: `url(/images/main-bg.jpg)`,
                 backgroundSize: "cover",
@@ -13,9 +53,24 @@ export default function Home() {
             }}
         >
             {/* overlay gradient */}
-            <div className="absolute inset-0 bg-gradient-to-tl from-emerald-500/60 to-teal-400/10"/>
+            <div className="absolute inset-0 bg-linear-to-tl from-emerald-500/60 to-teal-400/10"/>
 
-            <div className="relative z-10 text-center px-6 max-w-3xl">
+            <div className="relative z-10 text-center px-4 w-full">
+                {/* Telegram announcement — text only */}
+                {telegramMsg && (
+                    <div className="mb-12 max-w-4xl mx-auto">
+                        <p
+                            className="text-white text-2xl leading-relaxed font-bold"
+                            style={{
+                                textShadow:
+                                    "0 0 10px #a855f7, 0 0 20px #a855f7f2, 0 0 40px #a855f7cc, 0 0 70px #ec4899a6, 0 0 100px #ec489973, 0 6px 12px #000000b3, 0 10px 30px #00000073",
+                            }}
+                        >
+                            {renderTextWithLineBreaks(telegramMsg.text)}
+                        </p>
+                    </div>
+                )}
+
                 {/* Branding */}
                 <h1
                     className="text-6xl md:text-7xl font-extrabold text-white mb-4 tracking-tight"
@@ -46,8 +101,6 @@ export default function Home() {
                         style={{
                             boxShadow:
                                 "0 0 20px #9333eacc, 0 0 40px #9333ea80, 0 0 60px #9333ea4c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
-                            textShadow:
-                                "0 0 8px #9333eacc, 0 2px 4px #00000080",
                         }}
                     >
                         <Image src="/logo/Twitch_logo.svg" alt="Twitch" width={35} height={35}/>
@@ -62,8 +115,6 @@ export default function Home() {
                         style={{
                             boxShadow:
                                 "0 0 20px #dc2626cc, 0 0 40px #dc262680, 0 0 60px #dc26264c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
-                            textShadow:
-                                "0 0 8px #dc2626cc, 0 2px 4px #00000080",
                         }}
                     >
                         <Image src="/logo/YouTube_logo.svg" alt="YouTube" width={40} height={40}/>
@@ -78,8 +129,6 @@ export default function Home() {
                         style={{
                             boxShadow:
                                 "0 0 20px #0077ffcc, 0 0 40px #0077ff80, 0 0 60px #0077ff4c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
-                            textShadow:
-                                "0 0 8px #0077ffcc, 0 2px 4px #00000080",
                         }}
                     >
                         <Image src="/logo/VK_Play_logo.svg" alt="VK Play" width={35} height={35}/>
