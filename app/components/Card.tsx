@@ -15,11 +15,11 @@ export default function Card({ title, description, image, targetAmount, currentA
   const percent = Math.min(Math.round((currentAmount / targetAmount) * 100), 100);
 
   // Adaptive sizing based on card span
-  const imageHeight = span === "full" ? "h-64 sm:h-80" : span === "wide" ? "h-48 sm:h-56" : "h-40";
-  const titleSize = span === "full" ? "text-2xl" : span === "wide" ? "text-xl" : "text-lg";
-  const descSize = span === "full" ? "text-base" : span === "wide" ? "text-sm" : "text-sm";
-  const padding = span === "full" ? "p-8" : span === "wide" ? "p-6" : "p-5";
-  const btnPadding = span === "full" ? "py-3 text-sm" : span === "wide" ? "py-2.5 text-xs" : "py-2 text-xs";
+  const imageHeight = span === "full" ? "h-64 sm:h-80 md:h-96" : span === "wide" ? "h-48 sm:h-56 md:h-64" : "h-36 sm:h-40 md:h-48";
+  const titleSize = span === "full" ? "text-2xl md:text-3xl" : span === "wide" ? "text-xl md:text-2xl" : "text-base sm:text-lg md:text-xl";
+  const descSize = span === "full" ? "text-base md:text-lg" : span === "wide" ? "text-sm md:text-base" : "text-xs sm:text-sm md:text-base";
+  const padding = span === "full" ? "p-8" : span === "wide" ? "p-6 md:p-8" : "p-3 sm:p-5 md:p-6";
+  const btnPadding = span === "full" ? "py-3 text-sm md:text-base" : span === "wide" ? "py-2.5 text-xs md:text-sm" : "py-1.5 sm:py-2 md:py-2.5 text-xs sm:text-sm md:text-base";
 
   return (
     <article

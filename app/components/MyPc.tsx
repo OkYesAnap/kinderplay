@@ -40,11 +40,11 @@ export default function MyPc() {
       <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Left: PC Specs */}
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-xl border border-white/20">
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 md:p-10 shadow-xl border border-white/20">
             <ul className="space-y-4">
               <div className="flex items-center gap-3">
                 <span className="text-4xl">🖥️</span>
-                <h2 className="text-4xl font-bold text-white drop-shadow">Мой ПК</h2>
+                <h2 className="text-4xl md:text-5xl font-bold text-white drop-shadow">Мой ПК</h2>
               </div>
               {pcSpecs.map((spec, i) => (
                 <li onClick={() => {
@@ -71,7 +71,7 @@ export default function MyPc() {
                     <spec.icon className="w-6 h-6" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-white text-lg font-semibold truncate">{spec.label}</p>
+                    <p className="text-white text-lg md:text-xl font-semibold truncate">{spec.label}</p>
                   </div>
                 </li>
               ))}
