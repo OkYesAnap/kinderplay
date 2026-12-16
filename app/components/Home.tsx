@@ -100,13 +100,6 @@ export default function Home() {
             <div className="absolute inset-0 bg-linear-to-tl from-emerald-500/60 to-teal-400/10" />
 
             <div className="relative z-10 text-center px-4 w-full select-none">
-                {/* Loading spinner */}
-                {loading && (
-                    <div className="mb-12 flex justify-center animate-fade-in">
-                        <div className="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin" />
-                    </div>
-                )}
-
                 {/* Telegram announcement — text only */}
                 {hasMessage && !loading && (
                     <div className="mb-12 max-w-4xl mx-auto animate-fade-in animate-slide-in-down">
