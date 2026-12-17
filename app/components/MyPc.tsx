@@ -9,7 +9,7 @@ import {
   setAnimationParams,
   setIsPlaying
 } from "@/app/slices/spriteAnimationSlice";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {reverseDirection} from "@/app/utils/reverseDirection";
 
 interface SpecLink {
@@ -22,6 +22,14 @@ export default function MyPc() {
   const direction = useSelector(selectDirection);
   const [clicked, setClicked] = useState<number>(-1);
   const [specLincInfo, setSpecLincInfo] = useState<SpecLink | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   return (
     <section
@@ -37,14 +45,14 @@ export default function MyPc() {
       {/* overlay gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-600/70 to-cyan-500/25" />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 py-24">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 py-12 md:px-6 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           {/* Left: PC Specs */}
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 md:p-10 shadow-xl border border-white/20">
+          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 md:p-8 lg:p-10 shadow-xl border border-white/20">
             <ul className="space-y-4">
               <div className="flex items-center gap-3">
-                <span className="text-4xl">🖥️</span>
-                <h2 className="text-4xl md:text-5xl font-bold text-white drop-shadow">Мой ПК</h2>
+                <span className="text-2xl md:text-4xl">🖥️</span>
+                <h2 className="text-xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow">Мой ПК</h2>
               </div>
               {pcSpecs.map((spec, i) => (
                 <li onClick={() => {
@@ -67,11 +75,11 @@ export default function MyPc() {
                             : "bg-white/5 hover:bg-white/10"
                     }`}
                 >
-                  <span className="text-2xl shrink-0 mt-0.5 text-white">
-                    <spec.icon className="w-6 h-6" />
+                  <span className="text-lg md:text-2xl shrink-0 mt-0.5 text-white">
+                    <spec.icon className="w-4 h-4 md:w-6 md:h-6" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-white text-lg md:text-xl font-semibold truncate">{spec.label}</p>
+                     <p className="text-white text-sm md:text-lg lg:text-xl font-semibold truncate">{spec.label}</p>
                   </div>
                 </li>
               ))}
@@ -90,8 +98,8 @@ export default function MyPc() {
               cols={8}
               rows={6}
               fps={60}
-              displayWidth={640}
-              displayHeight={640}
+              displayWidth={isMobile ? 320 : 640}
+              displayHeight={isMobile ? 320 : 640}
               className="rounded-xl shadow-lg"
             />
           </div>

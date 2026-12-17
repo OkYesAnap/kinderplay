@@ -11,7 +11,7 @@ export default function SpecLink({ label, link }: SpecLinkProps) {
       href={link}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex flex-col items-center gap-1 px-4 py-2 rounded-lg bg-cyan-700/80 text-white font-medium text-sm hover:bg-cyan-600 transition-colors shadow-md text-center w-full"
+      className="flex flex-col items-center gap-1 px-2 py-1 md:px-4 md:py-2 rounded-lg bg-cyan-700/80 text-white font-medium text-xs md:text-sm hover:bg-cyan-600 transition-colors shadow-md text-center w-full"
     >
       <span className={"font-bold"}>Посмотреть на www.ozon.ru</span>
       <span className="flex items-center gap-2">
@@ -24,7 +24,7 @@ export default function SpecLink({ label, link }: SpecLinkProps) {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-4 w-4 shrink-0"
+          className="h-3 w-3 md:h-4 md:w-4 shrink-0"
         >
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
           <polyline points="15 3 21 3 21 9" />
