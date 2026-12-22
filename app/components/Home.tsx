@@ -88,9 +88,9 @@ export default function Home() {
             id="home"
             className={`min-h-screen relative flex items-center justify-center snap-start pt-32 transition-[align-items] duration-500 ease-in-out`}
             style={{
-                backgroundImage: `url(/images/main-bg.jpg)`,
-                    // ? `url(${telegramMsg.image})`
-                    // : `url(/images/main-bg.jpg)`,
+                backgroundImage: telegramMsg?.image
+                    ? `url(${telegramMsg.image})`
+                    : `url(/images/main-bg.jpg)`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",

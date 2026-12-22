@@ -27,6 +27,22 @@ function cleanMessageText(contentHtml: string): string {
   );
 }
 
+async function fetchImageAsDataUrl(imageUrl: string): Promise<string | undefined> {
+  try {
+    const res = await fetch(imageUrl, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      },
+    });
+    if (!res.ok) return undefined;
+    const contentType = res.headers.get("content-type") || "image/jpeg";
+    const buffer = Buffer.from(await res.arrayBuffer());
+    return `data:${contentType};base64,${buffer.toString("base64")}`;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Fetches the latest message from the Telegram channel by live-scraping
  * https://t.me/s/KinderLovePlay.
@@ -71,9 +87,9 @@ export async function getLatestTelegramMessage(): Promise<ParsedTelegramMessage 
 
           const photoStyle = $el.find(".tgme_widget_message_photo_wrap").attr("style");
           if (photoStyle) {
-            const match = photoStyle.match(/background-image:\s*url\(['"]?(.*?)['"]?\)/i);
-            if (match && match[1]) {
-              latestImage = match[1];
+              const match = photoStyle.match(/background-image:\s*url\(['"]?(.*?)['"]?\)/i);
+              if (match && match[1]) {
+                latestImage = match[1];
             }
           }
         }
@@ -83,11 +99,11 @@ export async function getLatestTelegramMessage(): Promise<ParsedTelegramMessage 
     if (!found) {
       return null;
     }
-
+    const imageDataUrl = latestImage ? await fetchImageAsDataUrl(latestImage) : undefined;
     return {
       date: latestDate,
       text: latestText,
-      image: latestImage,
+      image: imageDataUrl,
     };
   } catch (error) {
     console.error("Telegram scrape error:", error);
