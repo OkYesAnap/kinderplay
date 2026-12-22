@@ -92,7 +92,7 @@ export default function Home() {
     return (
         <section
             id="home"
-            className={`min-h-screen relative flex items-center justify-center snap-start pt-32 transition-[align-items] duration-500 ease-in-out`}
+            className={`min-h-screen relative flex items-center justify-center snap-start transition-[align-items] duration-500 ease-in-out`}
             style={{
                 backgroundImage: telegramMsg?.image
                     ? `url(${telegramMsg.image})`
@@ -108,7 +108,7 @@ export default function Home() {
             <div className="relative z-10 text-center px-4 w-full select-none">
                 {/* Telegram announcement — text only */}
                 {hasMessage && !loading && (
-                    <div className="mb-12 max-w-4xl mx-auto animate-fade-in animate-slide-in-down">
+                    <div className="mb-2 max-w-4xl mx-auto animate-fade-in animate-slide-in-down">
                         {/* Show date only for today's messages */}
                             <p
                                 className="text-white text-lg sm:text-4xl mb-2 font-semibold"
@@ -148,7 +148,6 @@ export default function Home() {
                             "0 0 8px #000000e6, 0 0 16px #000000b3, 0 0 30px #0000008c, 0 0 50px #00000059, 0 4px 8px #00000080, 0 8px 20px #00000059",
                     }}
                 >
-                    Смотри меня на любимой платформе.
                 </p>
 
                 {/* Streaming service links */}
