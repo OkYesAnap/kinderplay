@@ -147,28 +147,36 @@ export default function Home() {
 
             <div className="relative z-10 text-center px-4 w-full select-none">
                 {/* Telegram announcement — text only */}
-                {hasMessage && !loading && (
-                    <div className="mb-2 max-w-4xl mx-auto animate-fade-in animate-slide-in-down">
-                        {/* Show date only for today's messages */}
+                {/* Always render to reserve layout space; hide content while loading */}
+                <div
+                    className={`announcement-container mb-2 max-w-4xl mx-auto ${hasMessage ? 'open' : ''}`}
+                >
+                            {/* Show date only for today's messages */}
                             <p
-                                className="text-white text-lg sm:text-4xl mb-2 font-semibold"
+                                className="text-white text-lg sm:text-4xl mb-2 font-semibold text-fade-in"
                                 style={{
                                     textShadow:
                                         "0 0 10px #000000cc, 0 0 20px #000000b3, 0 0 40px #00000099, 0 0 70px #00000080, 0 0 100px #00000066, 0 6px 12px #000000b3, 0 10px 30px #00000073",
                                 }}
                             >
-                                {formatDateDDMM(telegramMsg.date)}
+                                {telegramMsg && formatDateDDMM(telegramMsg.date)}
                             </p>
-                        <p
-                            className="text-white text-lg sm:text-2xl leading-relaxed font-bold"
-                            style={{
-                                textShadow:
-                                    "0 0 10px #000000cc, 0 0 20px #000000b3, 0 0 40px #00000099, 0 0 70px #00000080, 0 0 100px #00000066, 0 6px 12px #000000b3, 0 10px 30px #00000073",
-                            }}
-                        >
-                            {renderTextWithLineBreaks(telegramMsg.text)}
-                        </p>
-                    </div>
+                            <p
+                                className="text-white text-lg sm:text-2xl leading-relaxed font-bold text-fade-in"
+                                style={{
+                                    textShadow:
+                                        "0 0 10px #000000cc, 0 0 20px #000000b3, 0 0 40px #00000099, 0 0 70px #00000080, 0 0 100px #00000066, 0 6px 12px #000000b3, 0 10px 30px #00000073",
+                                }}
+                            >
+                                <span key={telegramMsg && telegramMsg.text}>
+                                    {telegramMsg && renderTextWithLineBreaks(telegramMsg.text)}
+                                </span>
+                            </p>
+                </div>
+
+                {/* When loading: reserve space so h1 doesn't jump */}
+                {!hasMessage && !loading && (
+                    <div className="mb-2 max-w-4xl mx-auto h-px" />
                 )}
 
                 {/* Branding */}
