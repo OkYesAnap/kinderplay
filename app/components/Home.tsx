@@ -153,20 +153,12 @@ export default function Home() {
                 >
                             {/* Show date only for today's messages */}
                             <p
-                                className="text-white text-lg sm:text-4xl mb-2 font-semibold text-fade-in"
-                                style={{
-                                    textShadow:
-                                        "0 0 10px #000000cc, 0 0 20px #000000b3, 0 0 40px #00000099, 0 0 70px #00000080, 0 0 100px #00000066, 0 6px 12px #000000b3, 0 10px 30px #00000073",
-                                }}
+                                className="text-white pt-2 text-lg sm:text-4xl mb-2 font-semibold text-fade-in text-shadow-[0_0_12px_rgb(0_0_0/1),0_0_25px_rgb(0_0_0/1)]"
                             >
                                 {telegramMsg && formatDateDDMM(telegramMsg.date)}
                             </p>
                             <p
-                                className="text-white text-lg sm:text-2xl leading-relaxed font-bold text-fade-in"
-                                style={{
-                                    textShadow:
-                                        "0 0 10px #000000cc, 0 0 20px #000000b3, 0 0 40px #00000099, 0 0 70px #00000080, 0 0 100px #00000066, 0 6px 12px #000000b3, 0 10px 30px #00000073",
-                                }}
+                                className="text-white text-lg sm:text-2xl leading-relaxed font-bold text-fade-in text-shadow-[0_0_12px_rgb(0_0_0/1),0_0_25px_rgb(0_0_0/1)]"
                             >
                                 <span key={telegramMsg && telegramMsg.text}>
                                     {telegramMsg && renderTextWithLineBreaks(telegramMsg.text)}
