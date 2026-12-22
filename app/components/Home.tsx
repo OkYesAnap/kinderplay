@@ -6,7 +6,7 @@ import Image from "next/image";
 interface TelegramMessage {
   date: string;
   text: string;
-  dateDisplay: string;
+  image: string;
 }
 
 /**
@@ -31,6 +31,8 @@ function getDayAndMothUTC(date = new Date()) {
         day: date.getUTCDate(),
         month: date.getUTCMonth() + 1,
         year: date.getUTCFullYear(),
+        hour: date.getUTCHours(),
+        minute: date.getUTCMinutes(),
     };
 }
 
@@ -49,17 +51,12 @@ function isSameDayAsTodayUTC(dateStr: string): boolean {
  * Supports both `DD.MM.YYYY` and ISO datetime formats.
  */
 function formatDateDDMM(dateStr: string): string {
-    // const dmyMatch = dateStr.match(/^(\d{1,2})\.(\d{1,2})/);
-    // if (dmyMatch) {
-    //     return `${dmyMatch[1]}.${dmyMatch[2]}`;
-    // }
 
     const parsed = new Date(dateStr);
     if (!isNaN(parsed.getTime())) {
         const date = getDayAndMothUTC(parsed);
-        return `${date.day}.${date.month}.${date.year}`;
+        return `${date.hour}:${date.minute}`;
     }
-
     return "";
 }
 
@@ -81,6 +78,7 @@ export default function Home() {
             .finally(() => {
                 setLoading(false);
             });
+        console.log(telegramMsg?.image);
     }, []);
 
     const hasMessage = (telegramMsg && telegramMsg.text !== undefined) && isSameDayAsTodayUTC(telegramMsg.date);
@@ -90,7 +88,9 @@ export default function Home() {
             id="home"
             className={`min-h-screen relative flex items-center justify-center snap-start pt-32 transition-[align-items] duration-500 ease-in-out`}
             style={{
-                backgroundImage: `url(/images/main-bg.jpg)`,
+                backgroundImage: telegramMsg?.image
+                    ? `url(${telegramMsg.image})`
+                    : `url(/images/main-bg.jpg)`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",

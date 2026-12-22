@@ -3,7 +3,7 @@ import * as cheerio from "cheerio";
 interface ParsedTelegramMessage {
   date: string;
   text: string;
-  dateDisplay: string;
+  image?: string;
 }
 
 const TELEGRAM_CHANNEL_URL = "https://t.me/s/KinderLovePlay";
@@ -51,21 +51,32 @@ export async function getLatestTelegramMessage(): Promise<ParsedTelegramMessage 
     // Find all message wrappers — the last one is the latest message
     let latestDate = "";
     let latestText = "";
+    let latestImage: string | undefined;
     let found = false;
 
     $(".tgme_widget_message_wrap").each((_index, element) => {
       const $el = $(element);
-
-      latestDate = $el.find("time[datetime]").attr("datetime") || "";
-
       const $content = $el.find(".tgme_widget_message_text");
+
       if ($content.length > 0) {
         const contentHtml = $content.html() || "";
         const textContent = cleanMessageText(contentHtml);
 
         if (textContent) {
           latestText = textContent;
-          found = true;}
+          latestDate = $el.find("time[datetime]").attr("datetime") || "";
+          found = true;
+
+          latestImage = undefined;
+
+          const photoStyle = $el.find(".tgme_widget_message_photo_wrap").attr("style");
+          if (photoStyle) {
+            const match = photoStyle.match(/background-image:\s*url\(['"]?(.*?)['"]?\)/i);
+            if (match && match[1]) {
+              latestImage = match[1];
+            }
+          }
+        }
       }
     });
 
@@ -76,7 +87,7 @@ export async function getLatestTelegramMessage(): Promise<ParsedTelegramMessage 
     return {
       date: latestDate,
       text: latestText,
-      dateDisplay: latestDate,
+      image: latestImage,
     };
   } catch (error) {
     console.error("Telegram scrape error:", error);
