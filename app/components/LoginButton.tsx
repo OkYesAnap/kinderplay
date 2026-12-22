@@ -1,4 +1,5 @@
 import React from "react";
+import { LogIn } from "lucide-react";
 import { useAuth } from "./AuthProvider";
 
 function getInitials(name: string): string {
@@ -30,7 +31,7 @@ export default function LoginButton() {
   return (
     <button
       onClick={handleClick}
-      className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 text-white text-sm font-medium hover:bg-white/30 transition-all active:scale-95 cursor-pointer"
+      className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 text-white text-sm font-medium hover:bg-white/30 transition-all active:scale-95 cursor-pointer text-shadow-[0_0_5px_rgb(0_0_0/1),0_0_15px_rgb(0_0_0/1)]"
       title={user ? `Signed in as ${displayName}` : "Login"}
     >
       {user ? (
@@ -47,21 +48,7 @@ export default function LoginButton() {
         </>
       ) : (
         <>
-          {/* Login icon */}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="w-5 h-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-            <polyline points="10 17 15 12 10 7" />
-            <line x1="15" y1="12" x2="3" y2="12" />
-          </svg>
+          <LogIn className="w-5 h-5 drop-shadow-[0_0_5px_rgb(0_0_0/1),0_0_15px_rgb(0_0_0/1)]" />
           <span>Login</span>
         </>
       )}
