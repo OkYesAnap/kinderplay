@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, Fragment } from "react";
+import { useEffect, useState, Fragment, useRef } from "react";
 import Image from "next/image";
 
 interface TelegramMessage {
@@ -66,9 +66,18 @@ function formatDateDDMM(dateStr: string): string {
     return "";
 }
 
+/**
+ * Background fade timing constants (ms)
+ */
+const BG_FADE_DELAY    = 500;   // wait before starting fade-out
+const BG_FADE_DURATION = 4000;  // 4 sec fade-out
+
 export default function Home() {
     const [telegramMsg, setTelegramMsg] = useState<TelegramMessage | null>(null);
     const [loading, setLoading] = useState(true);
+    const [bgOpacity, setBgOpacity] = useState(0);          // 1 → 0 during fade-out
+    const [currentImage, setCurrentImage] = useState<string | null>(null);
+    const fadeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
         fetch("/api/telegram-message")
@@ -76,6 +85,20 @@ export default function Home() {
             .then((data) => {
                 if (data && data.text !== undefined) {
                     setTelegramMsg(data);
+                    // When a new image arrives, show it fully then fade out
+                    if (data.image) {
+                        // Cancel any previous fade so we can restart
+                        if (fadeTimeoutRef.current) {
+                            clearTimeout(fadeTimeoutRef.current);
+                        }
+                        setCurrentImage(data.image);
+                        setBgOpacity(0);
+
+                        // Start fade-out after a short delay
+                        fadeTimeoutRef.current = setTimeout(() => {
+                            setBgOpacity(1);
+                        }, BG_FADE_DELAY);
+                    }
                 }
             })
             .catch(() => {
@@ -84,7 +107,13 @@ export default function Home() {
             .finally(() => {
                 setLoading(false);
             });
-        console.log(telegramMsg?.image);
+    }, []);
+
+    // Cleanup timeout on unmount
+    useEffect(() => {
+        return () => {
+            if (fadeTimeoutRef.current) clearTimeout(fadeTimeoutRef.current);
+        };
     }, []);
 
     const hasMessage = (telegramMsg && telegramMsg.text !== undefined) && isSameDayAsTodayUTC(telegramMsg.date);
@@ -92,18 +121,29 @@ export default function Home() {
     return (
         <section
             id="home"
-            className={`min-h-screen relative flex items-center justify-center snap-start transition-[align-items] duration-500 ease-in-out`}
+            className={`min-h-screen relative flex items-center justify-center snap-start transition-[align-items] duration-500 ease-in-out overflow-hidden`}
             style={{
-                backgroundImage: telegramMsg?.image
-                    ? `url(${telegramMsg.image})`
-                    : `url(/images/main-bg.jpg)`,
+                backgroundImage: `url(/images/main-bg.jpg)`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
             }}
         >
+            {/* Telegram image overlay — fades from opacity 1 → 0 */}
+            {currentImage && (
+                <div
+                    className="absolute inset-0 bg-cover bg-center bg-no-repeat will-change-opacity"
+                    style={{
+                        backgroundImage: `url(${currentImage})`,
+                        opacity: bgOpacity,
+                        transition: `opacity ${BG_FADE_DURATION}ms ease-in-out`,
+                        zIndex: 1,
+                    }}
+                />
+            )}
+
             {/* overlay gradient */}
-            <div className="absolute inset-0 bg-linear-to-tl from-emerald-500/60 to-teal-400/10" />
+            <div className="absolute inset-0 bg-linear-to-tl from-emerald-500/60 to-teal-400/10" style={{ zIndex: 2 }} />
 
             <div className="relative z-10 text-center px-4 w-full select-none">
                 {/* Telegram announcement — text only */}
