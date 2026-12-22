@@ -15,10 +15,16 @@ interface TelegramMessage {
  */
 function renderTextWithLineBreaks(text: string) {
     const segments = text.split(/<br\s*\/?>/gi).join("\n").split("\n");
-    return segments.map((segment, i) => (
+    const filtered = segments.filter(
+        (segment) =>
+            !segment.includes("📱 Twitch") &&
+            !segment.includes("📱 Vk") &&
+            !segment.includes("📱YouTube")
+    );
+    return filtered.map((segment, i) => (
         <Fragment key={i}>
             {segment}
-            {i < segments.length - 1 && <br />}
+            {i < filtered.length - 1 && <br />}
         </Fragment>
     ));
 }
@@ -55,7 +61,7 @@ function formatDateDDMM(dateStr: string): string {
     const parsed = new Date(dateStr);
     if (!isNaN(parsed.getTime())) {
         const date = getDayAndMothUTC(parsed);
-        return `${date.day}.${date.month}.${date.year}  ${date.hour}:${date.minute}`;
+        return `${date.day}.${date.month}.${date.year} - ${date.hour}:${date.minute}`;
     }
     return "";
 }
