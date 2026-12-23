@@ -130,7 +130,7 @@ export default function Home() {
             }}
         >
             {/* Telegram image overlay — fades from opacity 1 → 0 */}
-            {currentImage && (
+            {hasMessage && currentImage && (
                 <div
                     className="absolute inset-0 bg-cover bg-center bg-no-repeat will-change-opacity"
                     style={{
@@ -143,7 +143,7 @@ export default function Home() {
             )}
 
             {/* overlay gradient */}
-            <div className="absolute inset-0 bg-linear-to-tl from-emerald-500/60 to-teal-400/10" style={{ zIndex: 2 }} />
+            {/*<div className="absolute inset-0 bg-linear-to-tl from-emerald-500/60 to-teal-400/10" style={{ zIndex: 2 }} />*/}
 
             <div className="relative z-10 text-center px-4 w-full select-none">
                 {/* Telegram announcement — text only */}
