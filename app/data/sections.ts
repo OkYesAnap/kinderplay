@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import Home from "@/app/components/Home";
 import MyPc from "@/app/components/MyPc";
+import Donate from "@/app/components/Donate";
 
 export interface SectionCard {
     title: string;
@@ -22,6 +23,7 @@ export interface Section {
 
 export const sections: Section[] = [
     { id: "home", label: "Главная", icon: "🏠", content: Home },
+    { id: "support", label: "Поддержка", icon: "🎁", content: Donate },
     // {
     //     id: "wishes",
     //     label: "Поддержка",
