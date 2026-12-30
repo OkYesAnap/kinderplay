@@ -193,6 +193,19 @@ export default function Home() {
                 {/* Streaming service links */}
                 <div className="flex gap-2 sm:gap-3 md:gap-4 justify-center animate-fade-in">
                     <a
+                        href="https://t.me/KinderLovePlay"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1.5 sm:gap-2 md:gap-3 px-2 sm:px-4 md:px-8 lg:px-10 py-1.5 sm:py-2.5 md:py-4 lg:py-5 rounded-full bg-blue-700/80 backdrop-blur text-white text-[10px] sm:text-xs md:text-lg lg:text-xl font-semibold hover:bg-blue-500 transition-all active:scale-95"
+                        style={{
+                            boxShadow:
+                                "0 0 20px #000000cc, 0 0 40px #00000080, 0 0 60px #0000004c, 0 10px 25px #00000080, inset 0 1px 0 #ffffff33",
+                        }}
+                    >
+                        <Image src="/logo/Telegram_logo.svg" alt="VK Play" width={18} height={18} className="sm:w-[22px] sm:h-[22px] md:w-[35px] md:h-[35px]" />
+                        Telegram
+                    </a>
+                    <a
                         href="https://www.twitch.tv/kinderplaay"
                         target="_blank"
                         rel="noopener noreferrer"
