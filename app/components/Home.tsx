@@ -191,7 +191,7 @@ export default function Home() {
                 </p>
 
                 {/* Streaming service links */}
-                <div className="flex gap-2 sm:gap-3 md:gap-4 justify-center animate-fade-in">
+                <div className="grid grid-cols-2 gap-2 sm:gap-3 md:gap-4 sm:flex sm:justify-center animate-fade-in">
                     <a
                         href="https://t.me/KinderLovePlay"
                         target="_blank"
