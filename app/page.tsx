@@ -11,11 +11,17 @@ const sectionIds = sections.map((s) => s.id);
 export default function Page() {
     const mainRef = useRef<HTMLElement>(null);
     const debounceTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
-    const [currentHash, setCurrentHash] = useState<string>(() =>
-        typeof window !== "undefined" ? window.location.hash.replace("#", "") : ""
-    );
+    const [currentHash, setCurrentHash] = useState<string>(() => {
+        if (typeof window === "undefined") return "home";
+        return window.location.hash.replace("#", "") || "home";
+    });
 
     useEffect(() => {
+        // Redirect "/" -> "/#home" so the landing section is always addressable via the hash
+        if (!window.location.hash) {
+            window.history.replaceState(null, "", "/#home");
+        }
+
         const handleHashChange = () => {
             setCurrentHash(window.location.hash.replace("#", "") || "");
         };
