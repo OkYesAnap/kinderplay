@@ -17,9 +17,9 @@ export default function Page() {
     });
 
     useEffect(() => {
-        // Redirect "/" -> "/#home" so the landing section is always addressable via the hash
         if (!window.location.hash) {
-            window.history.replaceState(null, "", "/#home");
+            const url = `${window.location.pathname}${window.location.search}#home`;
+            window.history.replaceState(window.history.state, "", url);
         }
 
         const handleHashChange = () => {

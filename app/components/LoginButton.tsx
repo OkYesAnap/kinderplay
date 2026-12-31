@@ -44,12 +44,12 @@ export default function LoginButton() {
             {getInitials(displayName)}
           </span>
           <span className="hidden sm:inline">{displayName}</span>
-          <span className="text-xs opacity-70">Logout</span>
+          <span className="hidden sm:inline text-xs opacity-70">Logout</span>
         </>
       ) : (
         <>
           <LogIn className="w-5 h-5 drop-shadow-[0_0_5px_rgb(0_0_0/1),0_0_15px_rgb(0_0_0/1)]" />
-          <span>Login</span>
+          <span className="hidden sm:inline">Login</span>
         </>
       )}
     </button>

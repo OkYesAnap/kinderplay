@@ -25,7 +25,8 @@ export default function Nav() {
       <nav className="fixed top-0 left-0 z-50 w-full bg-transparent backdrop-blur-xl border-b border-white/20">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-4 sm:px-6 h-14 sm:h-16 md:h-[72px]">
         <span className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-shadow-[0_0_12px_rgb(0_0_0/1),0_0_25px_rgb(0_0_0/1)]">
-          KinderPlay
+          <span className="sm:hidden">KP</span>
+          <span className="hidden sm:inline">KinderPlay</span>
         </span>
           <ul className="flex gap-2 sm:gap-4 md:gap-6 items-center">
             {sections.map((s) => {
