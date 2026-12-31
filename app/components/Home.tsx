@@ -17,9 +17,9 @@ function renderTextWithLineBreaks(text: string) {
     const segments = text.split(/<br\s*\/?>/gi).join("\n").split("\n");
     const filtered = segments.filter(
         (segment) =>
-            !segment.includes("📱 Twitch") &&
-            !segment.includes("📱 Vk") &&
-            !segment.includes("📱YouTube")
+            !segment.includes("Twitch") &&
+            !segment.includes("Vk") &&
+            !segment.includes("YouTube")
     );
     return filtered.map((segment, i) => (
         <Fragment key={i}>
@@ -60,8 +60,10 @@ function formatDateDDMM(dateStr: string): string {
 
     const parsed = new Date(dateStr);
     if (!isNaN(parsed.getTime())) {
-        const date = getDayAndMothUTC(parsed);
-        return `${date.day}.${date.month}.${date.year} - ${date.hour}:${date.minute}`;
+        // Convert to Moscow time (GMT+3) by shifting the timestamp before reading UTC parts
+        const moscowDate = new Date(parsed.getTime() + 3 * 60 * 60 * 1000);
+        const date = getDayAndMothUTC(moscowDate);
+        return `${date.day}.${date.month}.${date.year} - ${date.hour}:${date.minute < 10 ? `0${date.minute}` : date.minute} МСК`;
     }
     return "";
 }
