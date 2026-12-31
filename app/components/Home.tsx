@@ -125,7 +125,7 @@ export default function Home() {
             id="home"
             className={`min-h-screen relative flex items-center justify-center snap-start transition-[align-items] duration-500 ease-in-out overflow-hidden`}
             style={{
-                backgroundImage: `url(/images/main-bg.jpg)`,
+                backgroundImage: `url(/images/main-bg-2027.jpg)`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
